@@ -4,37 +4,1283 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>11PRG02 — Adamson University</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/png" href="street-sign-logo.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
 <style>
   :root {
-    --blue:       #1B4FA8;
-    --blue-dark:  #0D2E6E;
-    --blue-mid:   #2560C0;
-    --blue-light: #4A80D4;
-    --blue-pale:  #C8DAFF;
-    --blue-faint: #E8F0FF;
-    --bg:         #060E22;
-    --bg2:        #0B1530;
-    --bg3:        #101E42;
-    --bg4:        #172550;
-    --text:       #EDF2FF;
-    --muted:      #7A90B8;
-    --border:     rgba(27,79,168,0.45);
-    --border-hi:  rgba(74,128,212,0.6);
-    --nav-bg:     rgba(6,14,34,0.95);
-    --on-accent:  #EDF2FF;
-    --on-accent-muted: rgba(237,242,255,0.55);
-    --subj-core-color:  #b3ccff;
-    --subj-other-color: #a0b4d4;
+    --chrome-1:   #f4f4f4;
+    --chrome-2:   #d8d8d8;
+    --chrome-3:   #b0b0b0;
+    --chrome-4:   #888888;
+    --chrome-5:   #5a5a5a;
+    --chrome-dark: #333333;
+    --steel:      #c2c8cf;
+    --steel-dark: #7c828a;
+    --lime:       #8DC63F;
+    --lime-dark:  #5C9A1E;
+    --lime-light: #B6E667;
+    --lime-text:  #4C7A18;
+    --blue:       #1E6FD9;
+    --blue-dark:  #0D3E85;
+    --blue-mid:   #2E86E8;
+    --blue-light: #6FB4FF;
+    --blue-pale:  #DCEEFF;
+    --blue-faint: #EFF7FF;
+    --bg:         #cfd4da;
+    --bg2:        #e4e7ea;
+    --bg3:        #ffffff;
+    --bg4:        #eef1f4;
+    --text:       #20242b;
+    --muted:      #5a6270;
+    --border:     #9aa1a8;
+    --border-hi:  #6f7680;
+    --nav-bg:     #d4d4d4;
+    --on-accent:  #ffffff;
+    --on-accent-muted: rgba(255,255,255,0.7);
+    --subj-core-color:  #0D3E85;
+    --subj-other-color: #5a6270;
     --serif:      'Playfair Display', serif;
-    --sans:       'Inter', sans-serif;
+    --sans:       'Verdana', 'Tahoma', 'Geneva', sans-serif;
+    --bevel-light: rgba(255,255,255,0.9);
+    --bevel-dark:  rgba(0,0,0,0.35);
   }
   [data-theme="light"] {
-    --bg:         #F2F5FC;
-    --bg2:        #E6ECFA;
-    --bg3:        #FFFFFF;
-    --bg4:        #EBF1FE;
-    --text:       #0D1B3D;
+    --bg:         #e8eaed;
+    --bg2:        #f2f3f5;
+    --bg3:        #ffffff;
+    --bg4:        #f6f8fa;
+    --text:       #1a1d22;
+    --muted:      #5a6270;
+    --border:     #b8bcc2;
+    --border-hi:  #8a8f96;
+    --blue-pale:  #0D3E85;
+    --blue-faint: #0D3E85;
+    --nav-bg:     #e0e0e0;
+    --subj-core-color:  #0D3E85;
+    --subj-other-color: #5a6270;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:
+      repeating-linear-gradient(180deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 3px),
+      linear-gradient(180deg, var(--bg2), var(--bg));
+    color:var(--text); font-family:var(--sans); overflow-x:hidden; transition:background .3s, color .3s;
+  }
+  ::-webkit-scrollbar { width:14px; }
+  ::-webkit-scrollbar-track { background:linear-gradient(90deg, #d0d0d0, #e8e8e8); border-left:1px solid var(--border); }
+  ::-webkit-scrollbar-thumb { background:linear-gradient(90deg, var(--chrome-3), var(--chrome-1) 45%, var(--chrome-3) 55%, var(--chrome-4)); border:1px solid var(--chrome-5); border-radius:7px; }
+  ::-webkit-scrollbar-thumb:hover { background:linear-gradient(90deg, var(--lime-dark), var(--lime-light) 45%, var(--lime) 55%, var(--lime-dark)); }
+
+  /* ── GLOSS MIXIN (applied via classes) ── */
+  .gloss-cap { position:relative; overflow:hidden; }
+  .gloss-cap::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:48%;
+    background:linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.25) 60%, rgba(255,255,255,0) 100%);
+    pointer-events:none; border-radius:inherit;
+  }
+
+  /* ── NAV (brushed metal bar) ── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.07) 0px, rgba(255,255,255,0.07) 1px, rgba(0,0,0,0.025) 1px, rgba(0,0,0,0.025) 2px),
+      linear-gradient(180deg, #f0f0f0 0%, #d6d6d6 12%, #b8b8b8 45%, #989898 55%, #c4c4c4 80%, #e8e8e8 100%);
+    border-bottom:2px solid var(--chrome-5);
+    box-shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 4px 10px rgba(0,0,0,0.35);
+    padding:0 2.5rem; height:64px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-brand { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
+  .nav-logo-img { width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.5)); }
+  .nav-name { font-weight:700; font-size:1rem; color:#2a2a2a; letter-spacing:0.01em; text-shadow:0 1px 0 rgba(255,255,255,0.7); }
+  .nav-name span { color:var(--lime-dark); }
+  .nav-links { display:flex; gap:0.35rem; }
+  .nav-links a {
+    color:#333; text-decoration:none;
+    font-size:0.74rem; font-weight:700;
+    padding:0.45rem 0.85rem; border-radius:5px;
+    text-transform:uppercase; letter-spacing:0.03em;
+    transition:color .15s, background .15s, box-shadow .15s;
+    text-shadow:0 1px 0 rgba(255,255,255,0.5);
+    border:1px solid transparent;
+  }
+  .nav-links a:hover {
+    color:#1a4a0a;
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 50%, var(--lime-dark));
+    border:1px solid var(--lime-dark);
+    box-shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 2px 4px rgba(0,0,0,0.25);
+    text-shadow:0 1px 0 rgba(255,255,255,0.4);
+  }
+  .hamburger {
+    display:none; cursor:pointer; color:#333; font-size:1.3rem;
+    background:linear-gradient(180deg, var(--chrome-1), var(--chrome-3));
+    border:1px solid var(--chrome-5); border-radius:6px; width:38px; height:34px;
+    box-shadow:0 1px 0 rgba(255,255,255,0.7) inset, 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .theme-toggle {
+    background:radial-gradient(circle at 35% 30%, #fff, var(--chrome-2) 55%, var(--chrome-4) 100%);
+    border:1px solid var(--chrome-5); color:var(--text);
+    width:38px; height:38px; border-radius:50%; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+    margin-left:0.85rem; transition:transform .15s;
+    box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 2px 5px rgba(0,0,0,0.35);
+  }
+  .theme-toggle:hover { transform:translateY(-1px) scale(1.05); }
+  .nav-right { display:flex; align-items:center; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    padding:110px 2rem 6rem; text-align:center;
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255,255,255,0.5) 0%, transparent 55%),
+      linear-gradient(180deg, #f0f2f4 0%, #d2d7dc 40%, #aab1b9 100%);
+  }
+  .hero-bg {
+    position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% -5%, rgba(255,255,255,0.65) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 95%, rgba(141,198,63,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 90%, rgba(30,111,217,0.12) 0%, transparent 60%);
+  }
+  .hero-lines {
+    position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(120,130,140,0.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,130,140,0.10) 1px, transparent 1px);
+    background-size:48px 48px;
+  }
+  .hero-logo-wrap {
+    position:relative; z-index:1;
+    width:300px; height:auto;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 1.5rem;
+  }
+  .hero-logo-wrap img {
+    width:100%; height:auto; object-fit:contain;
+    filter:
+      drop-shadow(0 0 0 rgba(141,198,63,0.95))
+      drop-shadow(0 0 16px rgba(141,198,63,0.6))
+      drop-shadow(0 10px 18px rgba(0,0,0,0.35));
+  }
+  .hero-badge {
+    position:relative; z-index:1;
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background:linear-gradient(180deg, #fafafa, #d4d4d4 50%, #b8b8b8 51%, #cfcfcf);
+    border:1px solid var(--chrome-5);
+    padding:0.4rem 1.2rem; border-radius:20px; margin-bottom:1.85rem;
+    font-size:0.7rem; font-weight:700; color:#2a2a2a;
+    letter-spacing:0.08em; text-transform:uppercase;
+    box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 2px 6px rgba(0,0,0,0.25);
+    text-shadow:0 1px 0 rgba(255,255,255,0.5);
+  }
+  .hero-badge::before { content:''; width:8px; height:8px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #d8ff9a, var(--lime) 60%, var(--lime-dark)); box-shadow:0 0 5px rgba(141,198,63,0.8); display:inline-block; }
+  .hero h1 {
+    position:relative; z-index:1;
+    font-family:var(--serif);
+    font-size:clamp(2.8rem, 8vw, 5.5rem);
+    font-weight:800; line-height:1.05;
+    letter-spacing:-0.01em; margin-bottom:0.5rem;
+  }
+  .hero h1 .accent {
+    background:linear-gradient(180deg, #ffffff 0%, #d8dde2 38%, #98a2ac 42%, #6f7882 60%, #4a525c 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    -webkit-text-stroke:1px rgba(0,0,0,0.25);
+    filter:drop-shadow(0 2px 1px rgba(255,255,255,0.6)) drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+  }
+  .hero-sub-title {
+    position:relative; z-index:1;
+    font-size:clamp(0.85rem, 2.2vw, 1.05rem);
+    font-weight:700; color:var(--lime-text);
+    letter-spacing:0.2em; text-transform:uppercase;
+    margin-bottom:1.5rem; text-shadow:0 1px 0 rgba(255,255,255,0.6);
+  }
+  .hero-divider {
+    width:90px; height:4px; border-radius:2px;
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 45%, var(--lime-dark));
+    border:1px solid var(--lime-dark);
+    box-shadow:0 1px 0 rgba(255,255,255,0.6) inset;
+    margin:0 auto 2.5rem; position:relative; z-index:1;
+  }
+  .hero-stats {
+    position:relative; z-index:1;
+    display:flex; gap:0; border:1px solid var(--chrome-5);
+    border-radius:12px; overflow:hidden;
+    background:linear-gradient(180deg, #fafafa, #d8d8d8 8%, #b0b0b0 50%, #909090 52%, #c8c8c8 92%, #e8e8e8);
+    box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .hero-stat { padding:1.2rem 2.25rem; text-align:center; border-right:1px solid rgba(0,0,0,0.25); position:relative; }
+  .hero-stat::after { content:''; position:absolute; right:-1px; top:8%; bottom:8%; width:1px; background:rgba(255,255,255,0.5); }
+  .hero-stat:last-child { border-right:none; }
+  .hero-stat:last-child::after { display:none; }
+  .hero-stat .num { font-family:var(--serif); font-size:1.85rem; font-weight:800; color:#fff; display:block; line-height:1; text-shadow:0 1px 1px rgba(0,0,0,0.5), 0 -1px 0 rgba(0,0,0,0.2); }
+  .hero-stat .lbl { font-size:0.66rem; color:rgba(40,40,40,0.85); text-transform:uppercase; letter-spacing:0.1em; margin-top:0.35rem; display:block; font-weight:700; text-shadow:0 1px 0 rgba(255,255,255,0.4); }
+  .hero-scroll { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.4rem; z-index:1; }
+  .hero-scroll span { font-size:0.62rem; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; font-weight:700; }
+  .scroll-line { width:2px; height:36px; background:linear-gradient(to bottom, var(--lime), transparent); animation:drop 1.6s ease infinite; border-radius:1px; }
+  @keyframes drop { 0%{opacity:1;transform:scaleY(1) translateY(0)} 100%{opacity:0;transform:scaleY(0.4) translateY(18px)} }
+
+  /* ── SECTIONS ── */
+  .section-wrap { padding:6rem 2rem; max-width:1160px; margin:0 auto; }
+  .section-eyebrow {
+    display:inline-flex; align-items:center; gap:0.5rem; font-size:0.66rem; font-weight:700;
+    color:#fff; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:1.1rem;
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 48%, var(--lime-dark));
+    border:1px solid var(--lime-dark); border-radius:14px; padding:0.3rem 0.9rem;
+    box-shadow:0 1px 0 rgba(255,255,255,0.5) inset, 0 2px 5px rgba(0,0,0,0.2);
+    text-shadow:0 1px 1px rgba(0,0,0,0.25);
+  }
+  .section-eyebrow::before { content:''; width:7px; height:7px; border-radius:50%; background:#fff; box-shadow:0 0 4px rgba(255,255,255,0.9); }
+  .section-title { font-family:var(--serif); font-size:clamp(2rem, 4.5vw, 2.9rem); font-weight:800; letter-spacing:-0.01em; line-height:1.15; margin-bottom:1rem; color:var(--text); text-shadow:0 1px 0 rgba(255,255,255,0.5); }
+  .section-desc { color:var(--muted); font-size:0.95rem; max-width:520px; line-height:1.75; margin-bottom:3.5rem; }
+  .divider { border:none; height:6px; margin:0; background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(255,255,255,0.5) 50%, rgba(0,0,0,0.1)); box-shadow:0 1px 0 rgba(255,255,255,0.5); }
+
+  /* ── ABOUT (panels) ── */
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1.25rem; }
+  .about-card {
+    background:linear-gradient(180deg, #fafafa, #d8d8d8 8%, #b0b0b0 50%, #909090 52%, #c8c8c8 92%, #e8e8e8);
+    border:1px solid var(--chrome-5);
+    border-radius:12px; padding:2rem; position:relative; overflow:hidden;
+    transition:transform .2s, box-shadow .2s;
+    box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .about-card::before { content:none; }
+  .about-card:hover { transform:translateY(-3px); box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 10px 22px rgba(0,0,0,0.38); }
+  .about-icon { font-size:1.8rem; margin-bottom:1rem; filter:drop-shadow(0 2px 2px rgba(0,0,0,0.4)); position:relative; }
+  .about-card h3 { font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:0.5rem; position:relative; text-shadow:0 1px 1px rgba(0,0,0,0.5), 0 -1px 0 rgba(0,0,0,0.2); }
+  .about-card p { color:rgba(255,255,255,0.92); font-size:0.87rem; line-height:1.75; position:relative; text-shadow:0 1px 1px rgba(0,0,0,0.3); }
+  .about-banner {
+    background:linear-gradient(180deg, #fbfdff, #e4eefb 60%, #cfe2f5);
+    border:1px solid var(--border); border-left:6px solid var(--blue);
+    border-radius:0 12px 12px 0; padding:2rem 2.5rem; color:var(--muted); font-size:0.92rem; line-height:1.85;
+    box-shadow:0 1px 0 rgba(255,255,255,0.9) inset, 0 3px 10px rgba(0,0,0,0.12);
+  }
+  .about-banner strong { color:var(--text); }
+  .about-banner .accent { color:var(--lime-text); font-weight:700; }
+
+  /* ── STUDENT SEARCH/FILTER ── */
+  .student-search-bar { display:flex; gap:1rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem; }
+  .search-input-wrap {
+    flex:1; min-width:220px; display:flex; align-items:center; gap:0.6rem;
+    background:linear-gradient(180deg, #e2e2e2, #f8f8f8 12%, #fff 30%); border:1px solid var(--chrome-5);
+    border-radius:20px; padding:0.55rem 1.1rem;
+    box-shadow:0 1px 3px rgba(0,0,0,0.25) inset, 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .search-icon { font-size:0.85rem; opacity:0.6; flex-shrink:0; }
+  .search-input { border:none; outline:none; background:transparent; font-family:var(--sans); font-size:0.85rem; color:var(--text); width:100%; }
+  .search-input::placeholder { color:#9aa1a8; }
+  .filter-pills { display:flex; gap:0.5rem; flex-wrap:wrap; }
+  .filter-pill {
+    background:linear-gradient(180deg, #fafafa, #d8d8d8 50%, #b8b8b8); border:1px solid var(--chrome-5);
+    color:#333; padding:0.5rem 1.1rem; border-radius:18px; font-size:0.76rem; font-weight:700; cursor:pointer;
+    font-family:var(--sans); transition:all .15s; box-shadow:0 1px 0 rgba(255,255,255,0.7) inset, 0 1px 2px rgba(0,0,0,0.15);
+    white-space:nowrap;
+  }
+  .filter-pill:hover { color:#000; }
+  .filter-pill.active {
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 48%, var(--lime-dark)); border-color:var(--lime-dark); color:#173a00;
+    box-shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 2px 6px rgba(0,0,0,0.3); text-shadow:0 1px 0 rgba(255,255,255,0.3);
+  }
+  .search-result-count { font-size:0.74rem; color:var(--muted); margin-bottom:1.25rem; font-weight:600; }
+  .no-results {
+    text-align:center; padding:3rem 1.5rem; color:var(--muted); font-size:0.9rem;
+    border:1px dashed var(--border-hi); border-radius:12px; background:rgba(255,255,255,0.4);
+  }
+  .student-card.hidden { display:none; }
+
+  /* ── STUDENTS (metal panel, segmented like hero-stats) ── */
+  .students-grid {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr));
+    gap:0; border:1px solid var(--chrome-5); border-radius:12px; overflow:hidden;
+    box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .student-card {
+    background:linear-gradient(180deg, #fafafa, #d8d8d8 8%, #b0b0b0 50%, #909090 52%, #c8c8c8 92%, #e8e8e8);
+    border:none; border-right:1px solid rgba(0,0,0,0.25); border-bottom:1px solid rgba(0,0,0,0.25);
+    border-radius:0; padding:1.5rem 1.25rem; text-align:center; cursor:pointer;
+    transition:background .15s; position:relative; overflow:hidden;
+  }
+  .student-card::after { content:''; position:absolute; right:-1px; top:8%; bottom:8%; width:1px; background:rgba(255,255,255,0.5); pointer-events:none; }
+  .student-card::before { content:none; }
+  .student-card:hover { background:linear-gradient(180deg, #f6ffe8, #d8edab 8%, #b8d97a 50%, #9cc25c 52%, #c4e08a 92%, #e8f5cc); }
+  .s-avatar {
+    width:60px; height:60px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #6fb4ff, var(--blue) 55%, var(--blue-dark) 100%);
+    border:2px solid #fff; outline:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; color:#fff;
+    margin:0 auto 1rem; position:relative;
+    box-shadow:0 2px 6px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.6);
+    text-shadow:0 1px 2px rgba(0,0,0,0.4);
+  }
+  .s-role { font-size:0.6rem; font-weight:700; color:#fff; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.4rem;
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 50%, var(--lime-dark)); border:1px solid var(--lime-dark);
+    border-radius:10px; padding:0.15rem 0.6rem; display:inline-block; text-shadow:0 1px 1px rgba(0,0,0,0.2);
+  }
+  .s-name { font-size:0.9rem; font-weight:700; color:#fff; margin-bottom:0.4rem; position:relative; text-shadow:0 1px 1px rgba(0,0,0,0.5), 0 -1px 0 rgba(0,0,0,0.2); }
+  .s-tags { display:flex; gap:0.3rem; justify-content:center; flex-wrap:wrap; position:relative; }
+  .s-tag {
+    background:linear-gradient(180deg, #eaf3ff, #cfe3fb 50%, #aecdf0); border:1px solid #7fa8d6;
+    color:var(--blue-dark); font-size:0.62rem; font-weight:700; padding:0.18rem 0.5rem; border-radius:8px;
+    box-shadow:0 1px 0 rgba(255,255,255,0.7) inset;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay { display:none; position:fixed; inset:0; z-index:200; background:rgba(20,24,30,0.65); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:1rem; }
+  .modal-overlay.open { display:flex; }
+  .modal {
+    background:linear-gradient(180deg, #ffffff 0%, #eef1f4 8%, #dde2e7 100%);
+    border:1px solid var(--chrome-5);
+    border-radius:14px; padding:2.5rem; max-width:460px; width:100%; position:relative; animation:pop .18s ease;
+    box-shadow:0 1px 0 rgba(255,255,255,0.9) inset, 0 14px 40px rgba(0,0,0,0.45);
+  }
+  .modal::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:14px; border-radius:14px 14px 0 0;
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 60%, var(--lime-dark));
+    border-bottom:1px solid var(--lime-dark);
+  }
+  @keyframes pop { from{transform:scale(.94);opacity:0} to{transform:scale(1);opacity:1} }
+  .modal-close {
+    position:absolute; top:0.9rem; right:0.9rem; z-index:1;
+    background:linear-gradient(180deg, #fafafa, #d8d8d8 50%, #b0b0b0); border:1px solid var(--chrome-5);
+    color:#333; font-size:1rem; font-weight:700; cursor:pointer; width:28px; height:28px;
+    display:flex; align-items:center; justify-content:center; border-radius:50%;
+    box-shadow:0 1px 0 rgba(255,255,255,0.7) inset, 0 1px 3px rgba(0,0,0,0.3);
+    transition:transform .15s;
+  }
+  .modal-close:hover { transform:scale(1.08); }
+  .m-avatar {
+    width:76px; height:76px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #6fb4ff, var(--blue) 55%, var(--blue-dark) 100%);
+    border:3px solid #fff; outline:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.4rem; color:#fff;
+    margin:0.6rem auto 1.25rem; box-shadow:0 3px 8px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.6);
+    text-shadow:0 1px 2px rgba(0,0,0,0.4);
+  }
+  .modal h2 { font-family:var(--serif); font-size:1.3rem; text-align:center; margin-bottom:1.5rem; color:var(--text); }
+  .m-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.25rem; }
+  .m-item { background:rgba(255,255,255,0.55); border:1px solid var(--border); border-radius:8px; padding:0.6rem 0.8rem; box-shadow:0 1px 2px rgba(0,0,0,0.06) inset; }
+  .m-item label { font-size:0.63rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em; display:block; margin-bottom:0.2rem; font-weight:700; }
+  .m-item span { font-size:0.88rem; color:var(--text); font-weight:600; }
+  .m-bio { color:var(--muted); font-size:0.86rem; line-height:1.75; border-top:1px solid var(--border); padding-top:1rem; }
+
+  /* ── DISCIPLINE MODAL ── */
+  .modal-wide { max-width:780px; max-height:85vh; display:flex; flex-direction:column; padding:2.25rem 2.25rem 1.75rem; }
+  .modal-wide h2 { margin-bottom:0.35rem; }
+  .disc-sub { text-align:center; color:var(--muted); font-size:0.8rem; margin-bottom:1.5rem; }
+  .disc-tabs { display:flex; gap:0.4rem; flex-wrap:wrap; justify-content:center; margin-bottom:1.5rem; flex-shrink:0; }
+  .disc-tab {
+    background:linear-gradient(180deg, #fafafa, #d8d8d8 50%, #b8b8b8); border:1px solid var(--chrome-5);
+    color:#333; padding:0.42rem 1rem; border-radius:16px; font-size:0.73rem; font-weight:700; cursor:pointer;
+    font-family:var(--sans); transition:all .15s; box-shadow:0 1px 0 rgba(255,255,255,0.7) inset;
+  }
+  .disc-tab:hover { color:#000; }
+  .disc-tab.active {
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 48%, var(--lime-dark)); border-color:var(--lime-dark); color:#173a00;
+    box-shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 2px 5px rgba(0,0,0,0.25); text-shadow:0 1px 0 rgba(255,255,255,0.3);
+  }
+  .disc-body { overflow-y:auto; padding-right:0.5rem; }
+  .disc-body::-webkit-scrollbar { width:10px; }
+  .disc-body::-webkit-scrollbar-thumb { background:linear-gradient(90deg, var(--chrome-3), var(--chrome-1) 50%, var(--chrome-4)); border-radius:5px; }
+  .disc-panel { display:none; }
+  .disc-panel.active { display:block; animation:fadein .18s ease; }
+  @keyframes fadein { from{opacity:0} to{opacity:1} }
+  .disc-list { list-style:none; counter-reset:disc-counter; margin-bottom:1.5rem; }
+  .disc-list li { counter-increment:disc-counter; position:relative; padding:0.6rem 0 0.6rem 2.3rem; font-size:0.85rem; color:var(--text); line-height:1.55; border-bottom:1px solid rgba(0,0,0,0.08); }
+  .disc-list li:last-child { border-bottom:none; }
+  .disc-list li::before {
+    content:counter(disc-counter); position:absolute; left:0; top:0.55rem; width:1.6rem; height:1.6rem; border-radius:6px;
+    background:linear-gradient(180deg, #eaf3ff, #bcd9f9 50%, #8fbbe8); border:1px solid #6f9bcb;
+    color:var(--blue-dark); font-size:0.7rem; font-weight:700; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 1px 0 rgba(255,255,255,0.7) inset;
+  }
+  .disc-note { background:linear-gradient(180deg, #fbfdff, #e4eefb); border-left:4px solid var(--blue); border-radius:0 8px 8px 0; padding:0.85rem 1rem; font-size:0.78rem; color:var(--muted); line-height:1.6; margin:-0.5rem 0 1.5rem; box-shadow:0 1px 2px rgba(0,0,0,0.08); }
+  .disc-section-label {
+    font-size:0.68rem; font-weight:700; color:#fff; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.85rem;
+    display:inline-flex; align-items:center; gap:0.4rem;
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 50%, var(--lime-dark)); border:1px solid var(--lime-dark);
+    border-radius:12px; padding:0.25rem 0.75rem; text-shadow:0 1px 1px rgba(0,0,0,0.2);
+  }
+  .disc-sanc-table { width:100%; border-collapse:collapse; border-radius:8px; overflow:hidden; border:1px solid var(--chrome-5); margin-bottom:0.5rem; }
+  .disc-sanc-table th { text-align:left; padding:0.65rem 1rem; font-size:0.65rem; color:#fff; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    background:linear-gradient(180deg, #6a6a6a, #3a3a3a); text-shadow:0 1px 1px rgba(0,0,0,0.4); }
+  .disc-sanc-table td { padding:0.6rem 1rem; font-size:0.82rem; border-bottom:1px solid var(--border); color:var(--text); background:#fff; }
+  .disc-sanc-table tbody tr:nth-child(even) td { background:var(--bg4); }
+  .disc-sanc-table tr:last-child td { border-bottom:none; }
+  .disc-sanc-table tbody tr:hover td { background:var(--blue-pale); }
+  .disc-gadget-list { display:flex; flex-direction:column; gap:0.5rem; margin-bottom:0.5rem; }
+  .disc-gadget-row {
+    display:flex; justify-content:space-between; align-items:center;
+    background:linear-gradient(180deg, #ffffff, #eef1f4); border:1px solid var(--border); border-radius:8px; padding:0.6rem 1rem; font-size:0.82rem;
+    box-shadow:0 1px 0 rgba(255,255,255,0.8) inset;
+  }
+  .disc-gadget-row span:first-child { color:var(--muted); font-weight:700; }
+  .disc-gadget-row span:last-child { color:var(--text); }
+
+  /* ── SCHEDULE ── */
+  .live-panel {
+    display:flex; align-items:center; gap:1.1rem;
+    border:1px solid var(--chrome-5); border-radius:12px; padding:1.1rem 1.5rem; margin-bottom:2rem;
+    background:linear-gradient(180deg, #3a3e42, #1c1f22 50%, #121416);
+    box-shadow:0 1px 0 rgba(255,255,255,0.15) inset, 0 4px 14px rgba(0,0,0,0.4);
+  }
+  .live-led {
+    width:13px; height:13px; border-radius:50%; flex-shrink:0;
+    background:radial-gradient(circle at 35% 30%, #e8e8e8, var(--chrome-4) 70%);
+    box-shadow:0 1px 2px rgba(0,0,0,0.5) inset;
+    transition:background .3s, box-shadow .3s;
+  }
+  .live-led.on { background:radial-gradient(circle at 35% 30%, #d8ff9a, var(--lime) 60%, var(--lime-dark)); box-shadow:0 0 8px 2px rgba(141,198,63,0.85), 0 1px 1px rgba(0,0,0,0.3) inset; animation:livepulse 1.8s ease-in-out infinite; }
+  .live-led.soon { background:radial-gradient(circle at 35% 30%, #ffe89a, #f0b429 60%, #c98a0f); box-shadow:0 0 8px 2px rgba(240,180,41,0.85); }
+  @keyframes livepulse { 0%,100%{opacity:1} 50%{opacity:0.55} }
+  .live-info { flex:1; min-width:0; }
+  .live-label { font-size:0.62rem; font-weight:700; color:var(--lime-light); letter-spacing:0.14em; text-transform:uppercase; margin-bottom:0.2rem; }
+  .live-subject { font-size:1.05rem; font-weight:700; color:#fff; text-shadow:0 1px 1px rgba(0,0,0,0.5); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .live-divider { width:1px; align-self:stretch; background:linear-gradient(180deg, transparent, rgba(255,255,255,0.25), transparent); flex-shrink:0; }
+  .live-countdown { text-align:right; flex-shrink:0; }
+  .live-time { font-family:var(--serif); font-size:1.5rem; font-weight:800; color:#fff; display:block; line-height:1; text-shadow:0 1px 1px rgba(0,0,0,0.5); font-variant-numeric:tabular-nums; }
+  .live-time-lbl { font-size:0.6rem; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.1em; font-weight:700; }
+  @media(max-width:480px) { .live-panel{flex-wrap:wrap;} .live-divider{display:none;} .live-countdown{text-align:left; width:100%;} }
+
+  .day-tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+  .day-tab {
+    background:linear-gradient(180deg, #fafafa, #d8d8d8 50%, #b8b8b8); border:1px solid var(--chrome-5);
+    color:#333; padding:0.48rem 1.3rem; border-radius:8px; font-size:0.82rem; font-weight:700; cursor:pointer;
+    font-family:var(--sans); transition:all .15s; box-shadow:0 1px 0 rgba(255,255,255,0.7) inset, 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .day-tab:hover { color:#000; }
+  .day-tab.active {
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 48%, var(--lime-dark)); border-color:var(--lime-dark); color:#173a00;
+    box-shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 2px 6px rgba(0,0,0,0.3); text-shadow:0 1px 0 rgba(255,255,255,0.3);
+  }
+  .sched-table { width:100%; border-collapse:collapse; border-radius:12px; overflow:hidden; border:1px solid var(--chrome-5); box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 4px 14px rgba(0,0,0,0.3); }
+  .sched-table thead tr { background:linear-gradient(180deg, #6a6a6a, #3a3a3a); }
+  .sched-table th { text-align:left; padding:1rem 1.5rem; font-size:0.7rem; color:#fff; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; text-shadow:0 1px 1px rgba(0,0,0,0.4); }
+  .sched-table tbody { background:linear-gradient(180deg, #fafafa, #d8d8d8 8%, #b0b0b0 50%, #909090 52%, #c8c8c8 92%, #e8e8e8); }
+  .sched-table td { padding:0.9rem 1.5rem; font-size:0.87rem; border-bottom:1px solid rgba(0,0,0,0.2); vertical-align:middle; color:#fff; text-shadow:0 1px 1px rgba(0,0,0,0.4); }
+  .sched-table tbody tr:nth-child(even) td { background:rgba(0,0,0,0.08); }
+  .sched-table tr:last-child td { border-bottom:none; }
+  .sched-table tbody tr:hover td { background:rgba(141,198,63,0.3); }
+  .subj-pill { display:inline-block; padding:0.22rem 0.75rem; border-radius:10px; font-size:0.78rem; font-weight:700; border:1px solid; box-shadow:0 1px 0 rgba(255,255,255,0.6) inset; }
+  .subj-prog  { background:linear-gradient(180deg, #dbeeff, #aed1f7); color:var(--blue-dark); border-color:#7fa8d6; }
+  .subj-core  { background:linear-gradient(180deg, #e3f5cc, #c3e898); color:#3d6314; border-color:#8fb85a; }
+  .subj-other { background:linear-gradient(180deg, #eceef1, #d2d6db); color:var(--muted); border-color:var(--border); }
+  .subj-teacher { display:block; margin-top:0.35rem; font-size:0.7rem; font-style:italic; color:rgba(255,255,255,0.65); text-shadow:0 1px 1px rgba(0,0,0,0.3); }
+  .t-col { font-size:0.75rem; color:rgba(255,255,255,0.85); font-weight:700; letter-spacing:0.02em; text-shadow:0 1px 1px rgba(0,0,0,0.4); }
+  .sched-table tr.break-row td { background:rgba(0,0,0,0.22) !important; color:rgba(255,255,255,0.65); font-size:0.78rem; font-style:italic; text-shadow:none; }
+
+  /* ── GALLERY ── */
+  .gallery-frame {
+    border:1px solid var(--chrome-5); border-radius:14px; padding:1rem;
+    background:linear-gradient(180deg, #e2e2e2, #c8c8c8 8%, #a8a8a8 50%, #989898 52%, #c0c0c0 92%, #dcdcdc);
+    box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .gallery-grid { columns:3; gap:1rem; }
+  .gal-item {
+    break-inside:avoid; margin-bottom:1rem; border-radius:10px; overflow:hidden; border:1px solid var(--chrome-5); cursor:pointer;
+    transition:transform .15s; background:linear-gradient(180deg, #fafafa, #d8d8d8 8%, #b0b0b0 50%, #909090 52%, #c8c8c8 92%, #e8e8e8);
+    box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .gal-item:hover { transform:scale(1.02) translateY(-2px); box-shadow:0 1px 0 rgba(255,255,255,0.8) inset, 0 10px 22px rgba(0,0,0,0.4); }
+  .gal-ph { width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem 1.25rem; min-height:130px; position:relative; }
+  .gal-ph::before { content:none; }
+  .gal-icon { font-size:2rem; margin-bottom:0.6rem; filter:drop-shadow(0 2px 3px rgba(0,0,0,0.45)); position:relative; }
+  .gal-caption { font-size:0.8rem; color:#fff; font-weight:700; position:relative; text-shadow:0 1px 1px rgba(0,0,0,0.5), 0 -1px 0 rgba(0,0,0,0.2); }
+  .gal-date { font-size:0.68rem; color:var(--lime-light); margin-top:0.25rem; font-weight:700; position:relative; text-shadow:0 1px 1px rgba(0,0,0,0.5); }
+  .gal-1 { background:linear-gradient(180deg, #fafafa, #cfe3fb 8%, #9bc4ed 50%, #7fa8d6 52%, #b8d4f1 92%, #e8f2fc); }
+  .gal-2 { background:linear-gradient(180deg, #fafafa, #d9eebb 8%, #a8d175 50%, #8fb85a 52%, #c0e09a 92%, #ecf7dd); }
+  .gal-3 { background:linear-gradient(180deg, #fafafa, #d8d8d8 8%, #b0b0b0 50%, #909090 52%, #c8c8c8 92%, #e8e8e8); }
+
+
+  .upload-hint {
+    background:linear-gradient(180deg, #fafafa, #e2e5e8); border:2px dashed var(--border-hi); border-radius:12px; padding:2rem; text-align:center; margin-top:2rem;
+  }
+  .upload-hint p { color:var(--muted); font-size:0.9rem; line-height:1.7; margin-bottom:1rem; }
+  .drive-btn {
+    display:inline-block;
+    padding:0.7rem 1.6rem;
+    background:linear-gradient(180deg, var(--lime-light), var(--lime) 48%, var(--lime-dark));
+    border:1px solid var(--lime-dark);
+    color:#173a00;
+    text-decoration:none;
+    font-weight:700;
+    font-size:0.88rem;
+    border-radius:20px;
+    box-shadow:0 1px 0 rgba(255,255,255,0.6) inset, 0 3px 8px rgba(0,0,0,0.25);
+    text-shadow:0 1px 0 rgba(255,255,255,0.3);
+    transition:transform 0.15s;
+  }
+  .drive-btn:hover { transform:translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background:linear-gradient(180deg, #b8bcc0, #d8dadc 8%, #ececec);
+    border-top:2px solid var(--chrome-5);
+    box-shadow:0 1px 0 rgba(255,255,255,0.5) inset;
+    padding:3.5rem 2rem; text-align:center;
+  }
+  .footer-logo { width:76px; height:76px; object-fit:contain; margin:0 auto 1rem; display:block; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
+  .footer-name { font-family:var(--serif); font-size:1.2rem; font-weight:800; color:var(--text); margin-bottom:0.3rem; text-shadow:0 1px 0 rgba(255,255,255,0.5); }
+  .footer-sub { color:var(--muted); font-size:0.82rem; margin-bottom:1.5rem; }
+  .footer-links { display:flex; justify-content:center; gap:1.6rem; margin-bottom:2rem; flex-wrap:wrap; }
+  .footer-links a {
+    color:#333; text-decoration:none; font-size:0.78rem; font-weight:700; transition:color .15s;
+    padding:0.35rem 0.9rem; border-radius:14px;
+    background:linear-gradient(180deg, #fafafa, #d8d8d8 50%, #b8b8b8); border:1px solid var(--chrome-5);
+    box-shadow:0 1px 0 rgba(255,255,255,0.7) inset;
+  }
+  .footer-links a:hover { background:linear-gradient(180deg, var(--lime-light), var(--lime) 50%, var(--lime-dark)); color:#173a00; border-color:var(--lime-dark); }
+  .footer-line { width:80px; height:4px; border-radius:2px; background:linear-gradient(180deg, var(--lime-light), var(--lime) 45%, var(--lime-dark)); border:1px solid var(--lime-dark); margin:0 auto 1.5rem; }
+  .footer-copy { color:var(--muted); font-size:0.72rem; }
+  .footer-discipline-btn {
+    margin:1.75rem auto 0; display:inline-flex; align-items:center; gap:0.5rem;
+    background:linear-gradient(180deg, #fafafa, #d8d8d8 50%, #b8b8b8); border:1px solid var(--chrome-5); color:#333;
+    font-family:var(--sans); font-size:0.72rem; font-weight:700;
+    letter-spacing:0.02em; padding:0.55rem 1.2rem; border-radius:18px;
+    cursor:pointer; transition:transform .15s; box-shadow:0 1px 0 rgba(255,255,255,0.7) inset, 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .footer-discipline-btn:hover { transform:translateY(-1px); background:linear-gradient(180deg, var(--lime-light), var(--lime) 50%, var(--lime-dark)); color:#173a00; border-color:var(--lime-dark); }
+
+  @media(max-width:768px) {
+    .nav-links { display:none; }
+    .nav-links.open { display:flex; flex-direction:column; position:fixed; top:64px; left:0; right:0; background:var(--nav-bg); padding:1rem 2rem; border-bottom:2px solid var(--chrome-5); }
+    .hamburger { display:flex; align-items:center; justify-content:center; }
+    .about-grid { grid-template-columns:1fr; }
+    .gallery-grid { columns:2; }
+    .hero-stats { flex-direction:column; }
+    .hero-stat { border-right:none; border-bottom:1px solid rgba(0,0,0,0.25); }
+    .hero-stat::after { display:none; }
+    .hero-stat:last-child { border-bottom:none; }
+    .section-wrap { padding:4rem 1.5rem; }
+  }
+  @media(max-width:480px) { .gallery-grid{columns:1;} .m-grid{grid-template-columns:1fr;} .modal-wide{padding:1.75rem 1.25rem 1.25rem;} .disc-sanc-table th,.disc-sanc-table td{padding:0.55rem 0.6rem; font-size:0.74rem;} }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#top">
+    <img class="nav-logo-img" src="street-sign-logo.png" alt="11PRG02 street sign"/>
+    <div class="nav-name">11<span>PRG02</span></div>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#officers">Officers</a>
+      <a href="#students">Students</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#developers">Developer</a>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">🌙</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-logo-wrap">
+    <img src="street-sign-logo.png" alt="11PRG02 street sign"/>
+  </div>
+  <div class="hero-badge">Adamson University · Senior High School</div>
+  <h1><span class="accent">11PRG02</span></h1>
+  <p class="hero-sub-title">Programming &amp; Analytics</p>
+  <div class="hero-divider"></div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">40</span><span class="lbl">Students</span></div>
+    <div class="hero-stat"><span class="num">SY 26–27</span><span class="lbl">School Year</span></div>
+    <div class="hero-stat"><span class="num">CS411</span><span class="lbl">Our Room</span></div>
+  </div>
+</header>
+
+<hr class="divider"/>
+
+<div class="section-wrap" id="about">
+  <div class="section-eyebrow">01 · About</div>
+  <h2 class="section-title">About</h2>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-icon">💻</div>
+      <h3>Programming Pathway</h3>
+      <p>We learn core programming languages, software development methodologies, algorithms, and real-world coding.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">📊</div>
+      <h3>Analytics Pathway</h3>
+      <p>Data visualization, basic statistics, spreadsheet tools, and database management.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🏫</div>
+      <h3>Adamson University</h3>
+      <p>Founded in 1932, Adamson University is one of the Philippines' foremost universities — a Vincentian institution known for engineering, technology, and service.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🎯</div>
+      <h3>Our Room: CS411</h3>
+      <p>Every class, every breakthrough, every "why is my code not working" moment — it all happens in CS411. Our shared space, our shared identity.</p>
+    </div>
+  </div>
+  <div class="about-banner">
+    <strong>Block 11PRG02</strong> is part of Adamson University's Senior High School STEM Pathway under the <span class="accent">Programming &amp; Analytics</span>. We are Grade 11 students who chose this pathway out of genuine passion for technology, problem-solving, and building things that matter.<br/> <strong>Soar High Falcons!</strong>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<div class="section-wrap" id="officers">
+  <div class="section-eyebrow">02 · Officers</div>
+  <h2 class="section-title">Class Officers</h2>
+  <p class="section-desc">The team keeping 11PRG02 organized. Click any card to view a full profile.</p>
+  <div class="students-grid" id="officersGrid"></div>
+</div>
+
+<hr class="divider"/>
+
+<div class="section-wrap" id="students">
+  <div class="section-eyebrow">03 · Students</div>
+  <h2 class="section-title">Meet the Block</h2>
+  <p class="section-desc">Click any card to view a full profile.</p>
+
+  <div class="student-search-bar">
+    <div class="search-input-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="studentSearch" class="search-input" placeholder="Search by name…" autocomplete="off"/>
+    </div>
+    <div class="filter-pills" id="filterPills">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="officer">Officers Only</button>
+    </div>
+  </div>
+  <div class="search-result-count" id="searchResultCount"></div>
+
+  <div class="students-grid" id="studentsGrid"></div>
+  <div class="no-results" id="noResults" style="display:none;">No students match your search.</div>
+</div>
+
+<div class="modal-overlay" id="studentModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="m-avatar" id="mAvatar"></div>
+    <h2 id="mName"></h2>
+    <div class="m-grid">
+      <div class="m-item"><label>Specialty</label><span id="mSpec"></span></div>
+      <div class="m-item"><label>Fave Language</label><span id="mLang"></span></div>
+      <div class="m-item"><label>Dream Job</label><span id="mDream"></span></div>
+      <div class="m-item"><label>Fun Fact</label><span id="mFun"></span></div>
+    </div>
+    <div class="m-bio" id="mBio"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="disciplineModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" id="disciplineModalClose">✕</button>
+    <h2>Student Discipline Guidelines</h2>
+    <p class="disc-sub">Consolidated discipline policy · Levels of offenses &amp; sanctions framework</p>
+
+    <div class="disc-tabs" id="discTabs">
+      <button class="disc-tab active" data-panel="minor">Minor Offenses</button>
+      <button class="disc-tab" data-panel="catA">Category A</button>
+      <button class="disc-tab" data-panel="catB">Category B</button>
+      <button class="disc-tab" data-panel="catC">Category C</button>
+      <button class="disc-tab" data-panel="catD">Category D</button>
+    </div>
+
+    <div class="disc-body">
+
+      <div class="disc-panel active" id="panel-minor">
+        <div class="disc-section-label">Minor Offenses</div>
+        <ol class="disc-list">
+          <li>Failure to present an excuse letter for absences.</li>
+          <li>Repeated tardiness (three [3] times in two [2] weeks).</li>
+          <li>Failure to return reply slips, violation reports, and other official correspondences.</li>
+          <li>Non-participation in flag ceremony, prayers, meetings, and other official school activities.</li>
+          <li>Wearing of inappropriate attire, improper or incomplete school uniform, including P.E. uniform.</li>
+          <li>Possession of gambling paraphernalia.</li>
+          <li>Non-observance of good personal grooming and hygiene according to the standards prescribed by the school.</li>
+          <li>Wearing of multiple earrings and/or dangling earrings for female students, and wearing of earrings, caps, or bonnets for male students.</li>
+          <li>Loitering in restricted areas during class hours.</li>
+          <li>Strolling around school premises after being sent home due to illness.</li>
+          <li>Using and/or failure to switch off cellular phones and other electronic gadgets or devices during class hours, Holy Mass, or any other related activities.</li>
+          <li>Use of abusive or indecent language.</li>
+          <li>Any offenses analogous to those mentioned above.</li>
+        </ol>
+        <div class="disc-note">Note: not incurring a sanction in a given period does not preclude the Discipline Office from later imposing a penalty for excessive or deliberate tardiness. Tardiness may be excused at the school's discretion if due to unavoidable circumstances.</div>
+
+        <div class="disc-section-label">General Sanctions — Minor &amp; Major</div>
+        <table class="disc-sanc-table" style="margin-bottom:1.5rem;">
+          <thead><tr><th>Minor Offenses</th><th>Major Offenses</th></tr></thead>
+          <tbody>
+            <tr><td>Verbal Warning</td><td>Suspension</td></tr>
+            <tr><td>Written Reprimand</td><td>Non-readmission</td></tr>
+            <tr><td>Community Service</td><td>Dismissal</td></tr>
+            <tr><td>Suspension</td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="disc-section-label">Gadget Policy — Specific Sanctions</div>
+        <div class="disc-gadget-list">
+          <div class="disc-gadget-row"><span>1st Offense</span><span>Verbal Warning</span></div>
+          <div class="disc-gadget-row"><span>2nd Offense</span><span>Written Reprimand</span></div>
+          <div class="disc-gadget-row"><span>3rd Offense</span><span>Confiscation of gadget (1 week)</span></div>
+          <div class="disc-gadget-row"><span>4th Offense</span><span>Confiscation of gadget (1 month)</span></div>
+          <div class="disc-gadget-row"><span>5th Offense</span><span>Confiscation of gadget (1 semester)</span></div>
+        </div>
+      </div>
+
+      <div class="disc-panel" id="panel-catA">
+        <div class="disc-section-label">Major Offenses — Category A</div>
+        <ol class="disc-list">
+          <li>Truancy.</li>
+          <li>Absenteeism.</li>
+          <li>Irrelevant conduct during Holy Mass, Angelus, and other religious activities of the school.</li>
+          <li>Bringing in/possession of the pellet or air gun; using paper bullets propelled with a rubber band.</li>
+          <li>Unauthorized use of any school facility or property.</li>
+          <li>Bringing in outsiders to the virtual classroom by providing the link to such.</li>
+          <li>Bringing in outsiders whose presence in the school has not been authorized by the school authorities.</li>
+          <li>Possession of a vape (e-cigarette) or a cigarette on campus and during off-campus activities.</li>
+          <li>Possession of contraceptives such as condoms and the like.</li>
+          <li>Non-compliance with the scheduled community service.</li>
+          <li>Any offenses analogous to those mentioned above.</li>
+        </ol>
+        <div class="disc-section-label">Sanctions</div>
+        <table class="disc-sanc-table">
+          <thead><tr><th>Offense</th><th>Sanction</th></tr></thead>
+          <tbody>
+            <tr><td>1st Offense</td><td>Community service equivalent to 15 hours</td></tr>
+            <tr><td>2nd Offense</td><td>3-day suspension</td></tr>
+            <tr><td>3rd Offense</td><td>5-day suspension</td></tr>
+            <tr><td>4th Offense</td><td>Non-readmission</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="disc-panel" id="panel-catB">
+        <div class="disc-section-label">Major Offenses — Category B</div>
+        <ol class="disc-list">
+          <li>Violation of the safety and security plans.</li>
+          <li>Possession of alcoholic drinks.</li>
+          <li>Cutting/skipping classes.</li>
+          <li>Gross disrespect towards classmates, class officers, and other students.</li>
+          <li>Public display of intimate gestures or affection.</li>
+          <li>Smoking inside or outside the campus while wearing the school uniform or school ID.</li>
+          <li>Any offenses analogous to those mentioned above.</li>
+        </ol>
+        <div class="disc-section-label">Sanctions</div>
+        <table class="disc-sanc-table">
+          <thead><tr><th>Offense</th><th>Sanction</th></tr></thead>
+          <tbody>
+            <tr><td>1st Offense</td><td>5-day suspension</td></tr>
+            <tr><td>2nd Offense</td><td>7-day suspension</td></tr>
+            <tr><td>3rd Offense</td><td>10-day suspension</td></tr>
+            <tr><td>4th Offense</td><td>Non-readmission</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="disc-panel" id="panel-catC">
+        <div class="disc-section-label">Major Offenses — Category C</div>
+        <ol class="disc-list">
+          <li>Commission of 6th minor offense.</li>
+          <li>Possession, distribution, lending of pornographic magazines/pictures/objects, whether in print or electronic form.</li>
+          <li>Spreading gossip, libelous and slanderous remarks against classmates, teachers, and other school personnel.</li>
+          <li>Posting of indecent pictures/images on social media.</li>
+          <li>Unauthorized possession and/or drinking of alcoholic beverages within school premises, whether or not in connection with an official school activity; drinking outside the premises in connection with an unofficial school activity; drinking outside the premises while wearing the school uniform; or entering campus under the influence of alcohol.</li>
+          <li>Initiating and/or participating in brawls on school premises or during off-campus activities.</li>
+          <li>Any offenses analogous to those mentioned above.</li>
+        </ol>
+        <div class="disc-section-label">Sanctions</div>
+        <table class="disc-sanc-table">
+          <thead><tr><th>Offense</th><th>Sanction</th></tr></thead>
+          <tbody>
+            <tr><td>1st Offense</td><td>10-day suspension</td></tr>
+            <tr><td>2nd Offense</td><td>20-day suspension</td></tr>
+            <tr><td>3rd Offense</td><td>Dismissal</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="disc-panel" id="panel-catD">
+        <div class="disc-section-label">Major Offenses — Category D</div>
+        <ol class="disc-list">
+          <li>Commission of 7th minor offense.</li>
+          <li>Using the school name, emblem, and/or logo without the approval of the school.</li>
+          <li>Tampering of: school documents; bulletin boards and other notices; computer applications, software programs, and other information technology systems of the school; or other students' property.</li>
+          <li>Extortion.</li>
+          <li>Bribing or attempting to bribe faculty members, employees, school officials, and fellow students.</li>
+          <li>Possession or use of deadly, pointed/bladed weapons, explosives, including firecrackers.</li>
+          <li>Forgery.</li>
+          <li>Gambling in any form.</li>
+          <li>Any form of academic dishonesty which includes cheating and plagiarism.</li>
+          <li>Stealing (attempted or consummated).</li>
+          <li>Vandalism or any willful destruction of school property.</li>
+          <li>Gross act of disrespect, in words or deeds, which tends to put any member of the faculty, school officials, or staff in ridicule.</li>
+          <li>Dishonesty, lying, or any form of deception.</li>
+          <li>Bringing in outsiders and/or causing an outsider to get involved in a dispute among Adamsonians.</li>
+          <li>Photo and video voyeurism.</li>
+          <li>Instigating, leading, or participating in activities leading to disruption of classes.</li>
+          <li>Publishing or circulating, whether in print or online, false and malicious information about a student, faculty member, or any school official.</li>
+          <li>Threatening, intimidating, or coercing any member of the school community.</li>
+          <li>Hazing.</li>
+          <li>Bullying in any form.</li>
+          <li>Recruiting students to join fraternities/sororities, gangs, and the like; being a member of a fraternity/sorority, following DepEd Order No. 20 s. 1992.</li>
+          <li>Hooliganism.</li>
+          <li>Sexual misconduct in any form.</li>
+          <li>Inflicting or attempting to inflict bodily injury upon another.</li>
+          <li>Bringing in, possession, or use of prohibited drugs.</li>
+          <li>Acts of subversion, insurgency, insurrection, or rebellion.</li>
+          <li>Posting indecently in any print or electronic media or participating in indecent shows, films, contests, or prostitution activities.</li>
+          <li>Posting of nude photos and sexual videos.</li>
+          <li>Forcing or inciting someone to commit an illegal act.</li>
+          <li>Misuse of student funds.</li>
+          <li>Commission of offenses punishable by the Revised Penal Code.</li>
+          <li>Any offenses analogous to those mentioned above.</li>
+        </ol>
+        <div class="disc-note">Note: the school adheres to the definition of bullying, including its different forms, as provided in the IRR of R.A. No. 10627.</div>
+        <div class="disc-section-label">Sanctions</div>
+        <div class="disc-note" style="margin-bottom:0;">Depending on the gravity of the offense, the Discipline Committee reserves the discretion to impose the penalty of either <strong style="color:var(--text)">Non-readmission</strong> or <strong style="color:var(--text)">Dismissal</strong>.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<div class="section-wrap" id="schedule">
+  <div class="section-eyebrow">04 · Schedule</div>
+  <h2 class="section-title">Class Schedule</h2>
+  <p class="section-desc">Weekly timetable for S.Y. 2026–2027 · Room CS411. Onsite Mon–Tue &amp; Thu–Fri, online Wednesday. Select a day.</p>
+
+  <div class="live-panel" id="livePanel">
+    <div class="live-led" id="liveLed"></div>
+    <div class="live-info">
+      <div class="live-label" id="liveLabel">CHECKING SCHEDULE…</div>
+      <div class="live-subject" id="liveSubject">—</div>
+    </div>
+    <div class="live-divider"></div>
+    <div class="live-countdown">
+      <span class="live-time" id="liveTime">--:--</span>
+      <span class="live-time-lbl" id="liveTimeLbl">remaining</span>
+    </div>
+  </div>
+
+  <div class="day-tabs" id="dayTabs"></div>
+  <table class="sched-table">
+    <thead><tr><th>Time</th><th>Subject</th><th>Type</th></tr></thead>
+    <tbody id="schedBody"></tbody>
+  </table>
+</div>
+
+<hr class="divider"/>
+
+<div class="section-wrap" id="gallery">
+  <div class="section-eyebrow">05 · Gallery</div>
+  <h2 class="section-title">Photo Gallery</h2>
+  <p class="section-desc">Memories from block activities, events, and everyday moments in CS411.</p>
+  <div class="gallery-frame">
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+  <div class="upload-hint">
+    <p>Want to see more of our memories?</p>
+    <a href="https://drive.google.com/drive/folders/1qecAK0TNHZal3pHTAkqkDnt-CwTyVv1G?usp=sharing" target="_blank" class="drive-btn">📁 View Full Gallery on Google Drive</a>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<div class="section-wrap" id="developers">
+  <div class="section-eyebrow">06 · Developer</div>
+  <h2 class="section-title">Meet the Developer</h2>
+  <p class="section-desc">The mind behind this site. Click the card to view the full profile.</p>
+  <div class="students-grid" id="developersGrid"></div>
+</div>
+
+<footer>
+  <img class="footer-logo" src="street-sign-logo.png" alt="11PRG02 street sign"/>
+  <div class="footer-name">11PRG02</div>
+  <div class="footer-sub">Programming &amp; Analytics · Adamson University · Senior High School</div>
+  <div class="footer-line"></div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#officers">Officers</a>
+    <a href="#students">Students</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#developers">Developer</a>
+  </div>
+  <div class="footer-copy">© 2026–2027 11PRG02 · CS411 · Adamson University</div>
+  <button class="footer-discipline-btn" id="disciplineBtn" type="button">📋 Student Discipline Guide</button>
+</footer>
+
+<script>
+const students = [
+  { name:"Colin M. Yang", initials:"CY", role:"President", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Justin Yuri B. Litiatco", initials:"JL", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"John Cloyd E. Marcos", initials:"JM", role:"Auditor", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Yeshua Ezekiel E. Day-yo", initials:"YD", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Mark Edward P. Españar", initials:"ME", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Adam Leonard S. Sarayno", initials:"AS", role:"Treasurer", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Janzhen Cyan M. Janaban", initials:"JJ", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Karl Patrick A. Giray", initials:"KG", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Radecus E. Molina", initials:"RM", role:"Assistant Secretary", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"James Kiel Vergara Martinez", initials:"JM", role:"PIO", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Rafael G. Sumabat", initials:"RS", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Andrei Lance Mediano", initials:"AM", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Daryn Joseph N. Reodica", initials:"DR", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Arsher Lab D. Ditan", initials:"AD", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Killua King Eran", initials:"KE", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Llance Jhosua I. Joven", initials:"LJ", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Lenard M. Pongpong", initials:"LP", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Daniel Alexander D. Pasay", initials:"DP", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Carl Allen R. Acedillo", initials:"CA", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"David S. Gabasa", initials:"DG", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"John Caleb C. Espiritu", initials:"JE", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Bensim Marc G. Ramos", initials:"BR", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Janeiro Lebron I. Manlulu", initials:"JM", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Nathan Brylee S. Natividad", initials:"NN", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Keira Andrese R. Alejandro", initials:"KA", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Alexander Jazz M. Arteza", initials:"AA", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Keifer Jade P. Jose", initials:"KJ", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"John Benedict D. Malonzo", initials:"JM", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"John Benedict S. Maligaya", initials:"JM", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"James Michael D. Golez", initials:"JG", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Krizzel Shane M. Lopez", initials:"KL", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Kirsten Alexa D. Brigola", initials:"KB", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Chloe Rionna E. Gutierrez", initials:"CG", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Princess Rainne M. Rondon", initials:"PR", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Anne Sarah N. Solomon", initials:"AS", role:"Vice President", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Mitzi Claire P. Ortega", initials:"MO", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Jireh Gleone L. Cahilig", initials:"JC", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Stephanie G. Laurente", initials:"SL", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Danelle Kate A. Yap", initials:"DY", role:"Secretary", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+  { name:"Sebrina I. Thomas", initials:"ST", role:"", specialty:"", lang:"", dream:"", fun:"", bio:"" },
+];
+
+const developers = [
+  { name:"James Kiel Vergara Martinez", initials:"JM", role:"developer", specialty:"Web Development", lang:"HTML, JavaScript, Python, CSS, C++", dream:"IT Manager", fun:"Started Coding at 7 Years Old", bio:"James built and maintains this very site. A coder since age 7, he's comfortable across the full stack — from markup and styling to logic in Python and C++ — and dreams of one day managing IT teams and systems." },
+];
+
+const scheduleData = {
+  Monday: [
+    { time:"7:00AM – 8:30AM",   subject:"Christian Living",        type:"other", teacher:"T. Maicom" },
+    { time:"8:30AM – 10:00AM",  subject:"General Mathematics",     type:"core",  teacher:"T. Villanueva" },
+    { time:"10:00AM – 10:15AM", subject:"Health Break",            type:"break" },
+    { time:"10:15AM – 11:45AM", subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:45AM – 12:45PM", subject:"Mabisang Komunikasyon",   type:"other", teacher:"T. Antoquia" },
+    { time:"12:45PM – 2:00PM",  subject:"Lunch",                   type:"break" },
+    { time:"2:40PM – 4:00PM",   subject:"Academic Consultation",   type:"other" },
+  ],
+  Tuesday: [
+    { time:"7:00AM – 8:30AM",   subject:"Christian Living",        type:"other", teacher:"T. Maicom" },
+    { time:"8:30AM – 10:00AM",  subject:"General Mathematics",     type:"core",  teacher:"T. Villanueva" },
+    { time:"10:00AM – 10:15AM", subject:"Health Break",            type:"break" },
+    { time:"10:15AM – 11:45AM", subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:45AM – 12:45PM", subject:"Mabisang Komunikasyon",   type:"other", teacher:"T. Antoquia" },
+    { time:"12:45PM – 2:00PM",  subject:"Lunch",                   type:"break" },
+    { time:"2:40PM – 4:00PM",   subject:"Academic Consultation",   type:"other" },
+  ],
+  Wednesday: [
+    { time:"7:00AM – 8:00AM",   subject:"Life and Career Skills",  type:"other", teacher:"T. Manansala" },
+    { time:"9:00AM – 11:00AM",  subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:00AM – 12:00PM", subject:"Lunch",                   type:"break" },
+    { time:"12:00PM – 1:00PM",  subject:"Pag-aaral sa Kasaysayan at Lipunang Pilipino", type:"core", teacher:"T. Daynos" },
+    { time:"1:00PM – 2:00PM",   subject:"General Science",         type:"core"  },
+    { time:"2:00PM – 3:00PM",   subject:"General Mathematics",     type:"core",  teacher:"T. Villanueva" },
+    { time:"3:00PM – 4:00PM",   subject:"Christian Living",        type:"other", teacher:"T. Maicom" },
+  ],
+  Thursday: [
+    { time:"7:00AM – 8:30AM",   subject:"Pag-aaral sa Kasaysayan at Lipunang Pilipino", type:"core", teacher:"T. Daynos" },
+    { time:"8:30AM – 10:00AM",  subject:"Life and Career Skills",  type:"other", teacher:"T. Manansala" },
+    { time:"10:00AM – 10:15AM", subject:"Health Break",            type:"break" },
+    { time:"10:15AM – 11:45AM", subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:45AM – 12:45PM", subject:"Effective Communication", type:"other", teacher:"T. Garino" },
+    { time:"12:45PM – 2:00PM",  subject:"Lunch",                   type:"break" },
+    { time:"2:00PM – 3:30PM",   subject:"General Science",         type:"core"  },
+    { time:"3:30PM – 4:00PM",   subject:"Academic Consultation",   type:"other" },
+  ],
+  Friday: [
+    { time:"7:00AM – 8:30AM",   subject:"Pag-aaral sa Kasaysayan at Lipunang Pilipino", type:"core", teacher:"T. Daynos" },
+    { time:"8:30AM – 10:00AM",  subject:"Life and Career Skills",  type:"other", teacher:"T. Manansala" },
+    { time:"10:00AM – 10:15AM", subject:"Health Break",            type:"break" },
+    { time:"10:15AM – 11:45AM", subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:45AM – 12:45PM", subject:"Effective Communication", type:"other", teacher:"T. Garino" },
+    { time:"12:45PM – 2:00PM",  subject:"Lunch",                   type:"break" },
+    { time:"2:00PM – 3:30PM",   subject:"General Science",         type:"core"  },
+    { time:"3:30PM – 4:00PM",   subject:"Academic Consultation",   type:"other" },
+  ],
+};
+
+const gallery = [
+  { img:"first-day-photo.jpg", emoji:"🏫", bg:"gal-1", caption:"First day of classes",       date:"June 15, 2026" },
+  { emoji:"💻", bg:"gal-2", caption:"First ICT Lab session",      date:"Coming soon" },
+  { emoji:"🎤", bg:"gal-3", caption:"Project presentation day",   date:"Coming soon"  },
+  { emoji:"🏆", bg:"gal-1", caption:"Block recognition awards",   date:"Coming soon"  },
+  { emoji:"🍕", bg:"gal-2", caption:"Merienda Friday tradition",  date:"Coming soon"  },
+  { emoji:"📸", bg:"gal-3", caption:"Yearbook block photo",       date:"Coming soon"  },
+  { emoji:"🎄", bg:"gal-1", caption:"Christmas party & exchange", date:"Coming soon"  },
+  { emoji:"📐", bg:"gal-2", caption:"Hackathon prep night",       date:"Coming soon"  },
+  { emoji:"🎓", bg:"gal-3", caption:"Graduation practice run",    date:"Coming soon"  },
+];
+
+function renderCards(gridId, data, arrName, indexMap) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = data.map((s, i) => {
+    const tags = [s.specialty, ...(s.lang ? s.lang.split(',').map(l => l.trim()) : [])]
+      .filter(t => t && t.trim())
+      .map(t => `<span class="s-tag">${t}</span>`).join('');
+    const roleBadge = s.role ? `<div class="s-role">${s.role}</div>` : '';
+    const realIndex = indexMap ? indexMap[i] : i;
+    return `<div class="student-card" onclick="openModal(${arrName}, ${realIndex})">
+      <div class="s-avatar">${s.initials}</div>
+      ${roleBadge}
+      <div class="s-name">${s.name}</div>
+      <div class="s-tags">${tags}</div>
+    </div>`;
+  }).join('');
+}
+function renderStudentsGrid() {
+  const query = (document.getElementById('studentSearch').value || '').trim().toLowerCase();
+  const activeFilter = document.querySelector('.filter-pill.active').dataset.filter;
+
+  const entries = students
+    .map((s, i) => ({ s, i }))
+    .filter(({ s }) => {
+      const matchesQuery = !query || s.name.toLowerCase().includes(query);
+      const matchesFilter = activeFilter === 'all' || (activeFilter === 'officer' && s.role && s.role.trim());
+      return matchesQuery && matchesFilter;
+    });
+
+  const grid = document.getElementById('studentsGrid');
+  const noResults = document.getElementById('noResults');
+  const countEl = document.getElementById('searchResultCount');
+
+  if (entries.length === 0) {
+    grid.innerHTML = '';
+    grid.style.display = 'none';
+    noResults.style.display = '';
+  } else {
+    grid.style.display = '';
+    noResults.style.display = 'none';
+    renderCards('studentsGrid', entries.map(e => e.s), 'students', entries.map(e => e.i));
+  }
+
+  if (query || activeFilter !== 'all') {
+    countEl.textContent = `Showing ${entries.length} of ${students.length} students`;
+  } else {
+    countEl.textContent = '';
+  }
+}
+document.getElementById('studentSearch').addEventListener('input', renderStudentsGrid);
+document.querySelectorAll('.filter-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    renderStudentsGrid();
+  });
+});
+renderStudentsGrid();
+
+const officerEntries = students
+  .map((s, i) => ({ s, i }))
+  .filter(({ s }) => s.role && s.role.trim());
+const officerOrder = ["President","Vice President","Secretary","Assistant Secretary","Treasurer","Auditor","PIO"];
+officerEntries.sort((a, b) => officerOrder.indexOf(a.s.role) - officerOrder.indexOf(b.s.role));
+renderCards('officersGrid', officerEntries.map(e => e.s), 'students', officerEntries.map(e => e.i));
+renderCards('developersGrid', developers, 'developers');
+
+function openModal(arr, i) {
+  const s = arr[i];
+  document.getElementById('mAvatar').textContent = s.initials;
+  document.getElementById('mName').textContent   = s.name;
+  setModalField('mSpec',  s.specialty);
+  setModalField('mLang',  s.lang);
+  setModalField('mDream', s.dream);
+  setModalField('mFun',   s.fun);
+  const bioEl = document.getElementById('mBio');
+  bioEl.textContent = s.bio || '';
+  bioEl.style.display = (s.bio && s.bio.trim()) ? '' : 'none';
+  document.getElementById('studentModal').classList.add('open');
+}
+function setModalField(id, value) {
+  const el = document.getElementById(id);
+  el.textContent = value || '';
+  const row = el.closest('.m-item');
+  if (row) row.style.display = (value && value.trim()) ? '' : 'none';
+}
+document.getElementById('modalClose').onclick = () => document.getElementById('studentModal').classList.remove('open');
+document.getElementById('studentModal').addEventListener('click', e => { if(e.target===e.currentTarget) e.currentTarget.classList.remove('open'); });
+
+const disciplineModal = document.getElementById('disciplineModal');
+document.getElementById('disciplineBtn').onclick = () => disciplineModal.classList.add('open');
+document.getElementById('disciplineModalClose').onclick = () => disciplineModal.classList.remove('open');
+disciplineModal.addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+document.querySelectorAll('.disc-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.disc-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.disc-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+    document.querySelector('.disc-body').scrollTop = 0;
+  });
+});
+
+const days = Object.keys(scheduleData);
+const tabsEl = document.getElementById('dayTabs');
+days.forEach((day, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'day-tab' + (i===0?' active':'');
+  btn.textContent = day;
+  btn.onclick = () => {
+    document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSchedule(day);
+  };
+  tabsEl.appendChild(btn);
+});
+function renderSchedule(day) {
+  const typeLabels = { prog:'Programming', core:'Core Subject', other:'Applied Track' };
+  document.getElementById('schedBody').innerHTML = scheduleData[day].map(r => {
+    if (r.type === 'break') return `<tr class="break-row"><td>${r.time}</td><td colspan="2">${r.subject}</td></tr>`;
+    const teacherLine = r.teacher ? `<div class="subj-teacher">${r.teacher}</div>` : '';
+    return `<tr>
+      <td class="t-col">${r.time}</td>
+      <td><span class="subj-pill subj-${r.type}">${r.subject}</span>${teacherLine}</td>
+      <td style="font-size:0.72rem;color:var(--muted)">${typeLabels[r.type]||''}</td>
+    </tr>`;
+  }).join('');
+}
+renderSchedule(days[0]);
+
+/* ── LIVE COUNTDOWN ── */
+function parseTimeToToday(timeStr, ref) {
+  const m = timeStr.trim().match(/(\d+):(\d+)(AM|PM)/i);
+  if (!m) return null;
+  let h = parseInt(m[1], 10);
+  const min = parseInt(m[2], 10);
+  const mer = m[3].toUpperCase();
+  if (mer === 'PM' && h !== 12) h += 12;
+  if (mer === 'AM' && h === 12) h = 0;
+  const d = new Date(ref);
+  d.setHours(h, min, 0, 0);
+  return d;
+}
+function fmtRemain(ms) {
+  const totalMin = Math.max(0, Math.floor(ms / 60000));
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  const s = Math.floor((ms % 60000) / 1000);
+  if (h > 0) return `${h}h ${m}m`;
+  if (m > 0) return `${m}m ${s.toString().padStart(2,'0')}s`;
+  return `${s}s`;
+}
+function updateLivePanel() {
+  const now = new Date();
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const todayName = dayNames[now.getDay()];
+  const led = document.getElementById('liveLed');
+  const label = document.getElementById('liveLabel');
+  const subject = document.getElementById('liveSubject');
+  const time = document.getElementById('liveTime');
+  const timeLbl = document.getElementById('liveTimeLbl');
+
+  const todaySched = scheduleData[todayName];
+  if (!todaySched) {
+    led.className = 'live-led';
+    label.textContent = "NO CLASSES TODAY";
+    subject.textContent = "Enjoy your " + todayName + "! 🎉";
+    time.textContent = "--:--";
+    timeLbl.textContent = "";
+    return;
+  }
+
+  const periods = todaySched.map(r => ({
+    ...r,
+    start: parseTimeToToday(r.time.split('–')[0], now),
+    end: parseTimeToToday(r.time.split('–')[1], now),
+  })).filter(p => p.start && p.end);
+
+  let current = periods.find(p => now >= p.start && now < p.end);
+  if (current) {
+    const remain = current.end - now;
+    led.className = 'live-led on';
+    label.textContent = current.type === 'break' ? "ON BREAK" : "HAPPENING NOW";
+    subject.textContent = current.subject;
+    time.textContent = fmtRemain(remain);
+    timeLbl.textContent = "remaining";
+    return;
+  }
+
+  let next = periods.find(p => now < p.start);
+  if (next) {
+    const until = next.start - now;
+    led.className = 'live-led soon';
+    label.textContent = "UP NEXT";
+    subject.textContent = next.subject;
+    time.textContent = fmtRemain(until);
+    timeLbl.textContent = "until start";
+    return;
+  }
+
+  led.className = 'live-led';
+  label.textContent = "CLASSES ENDED";
+  subject.textContent = "See you next school day! 👋";
+  time.textContent = "--:--";
+  timeLbl.textContent = "";
+}
+updateLivePanel();
+setInterval(updateLivePanel, 1000);
+
+document.getElementById('galleryGrid').innerHTML = gallery.map(g => {
+  const photo = g.img
+    ? `<img src="${g.img}" alt="${g.caption}" style="width:100%; display:block;"/>`
+    : '';
+  const placeholder = g.img ? '' : `<div class="gal-icon">${g.emoji}</div>`;
+  return `<div class="gal-item">
+    <div class="gal-ph ${g.img ? '' : g.bg}" style="${g.img ? 'padding:0; min-height:0;' : ''}">
+      ${photo}
+      ${placeholder}
+      <div class="gal-caption" style="${g.img ? 'padding:0.9rem 1rem 0.2rem;' : ''}">${g.caption}</div>
+      <div class="gal-date" style="${g.img ? 'padding:0 1rem 0.9rem;' : ''}">${g.date}</div>
+    </div>
+  </div>`;
+}).join('');
+
+document.getElementById('hamburger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+
+const themeToggle = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  if (theme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    themeToggle.textContent = '☀️';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    themeToggle.textContent = '🌙';
+  }
+}
+const savedTheme = localStorage.getItem('theme') || 'dark';
+applyTheme(savedTheme);
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const next = current === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  localStorage.setItem('theme', next);
+});
+
+</script>
+</body>
+</html>    --text:       #0D1B3D;
     --muted:      #5C6F94;
     --border:     rgba(27,79,168,0.22);
     --border-hi:  rgba(27,79,168,0.4);
