@@ -466,6 +466,7 @@
   .subj-prog  { background:linear-gradient(180deg, #dbeeff, #aed1f7); color:var(--blue-dark); border-color:#7fa8d6; }
   .subj-core  { background:linear-gradient(180deg, #e3f5cc, #c3e898); color:#3d6314; border-color:#8fb85a; }
   .subj-other { background:linear-gradient(180deg, #eceef1, #d2d6db); color:var(--muted); border-color:var(--border); }
+  .subj-teacher { display:block; margin-top:0.35rem; font-size:0.7rem; font-style:italic; color:rgba(255,255,255,0.65); text-shadow:0 1px 1px rgba(0,0,0,0.3); }
   .t-col { font-size:0.75rem; color:rgba(255,255,255,0.85); font-weight:700; letter-spacing:0.02em; text-shadow:0 1px 1px rgba(0,0,0,0.4); }
   .sched-table tr.break-row td { background:rgba(0,0,0,0.22) !important; color:rgba(255,255,255,0.65); font-size:0.78rem; font-style:italic; text-shadow:none; }
 
@@ -852,7 +853,7 @@
 <div class="section-wrap" id="schedule">
   <div class="section-eyebrow">04 · Schedule</div>
   <h2 class="section-title">Class Schedule</h2>
-  <p class="section-desc">Weekly timetable for S.Y. 2026–2027 · Room CS411. Select a day.</p>
+  <p class="section-desc">Weekly timetable for S.Y. 2026–2027 · Room CS411. Onsite Mon–Tue &amp; Thu–Fri, online Wednesday. Select a day.</p>
 
   <div class="live-panel" id="livePanel">
     <div class="live-led" id="liveLed"></div>
@@ -965,49 +966,51 @@ const developers = [
 
 const scheduleData = {
   Monday: [
-    { time:"10:20AM – 12:20PM", subject:"Programming",             type:"prog"  },
-    { time:"12:20PM – 1:00PM",  subject:"Break / Lunch Time",      type:"break" },
-    { time:"1:00PM – 2:00PM",   subject:"Gen. Science",            type:"core"  },
-    { time:"2:00PM – 3:00PM",   subject:"Life and Career Skills",  type:"other" },
-    { time:"3:00PM – 4:00PM",   subject:"Christian Living 1",      type:"other" },
+    { time:"7:00AM – 8:30AM",   subject:"Christian Living",        type:"other", teacher:"T. Maicom" },
+    { time:"8:30AM – 10:00AM",  subject:"General Mathematics",     type:"core",  teacher:"T. Villanueva" },
+    { time:"10:00AM – 10:15AM", subject:"Health Break",            type:"break" },
+    { time:"10:15AM – 11:45AM", subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:45AM – 12:45PM", subject:"Mabisang Komunikasyon",   type:"other", teacher:"T. Antoquia" },
+    { time:"12:45PM – 2:00PM",  subject:"Lunch",                   type:"break" },
+    { time:"2:40PM – 4:00PM",   subject:"Academic Consultation",   type:"other" },
   ],
   Tuesday: [
-    { time:"7:00AM – 8:00AM",   subject:"Gen. Math",               type:"core"  },
-    { time:"8:00AM – 9:00AM",   subject:"Pag-aaral ng Kasaysayan", type:"core"  },
-    { time:"9:00AM – 10:00AM",  subject:"Effective Communication", type:"other" },
-    { time:"10:00AM – 10:20AM", subject:"Break / Recess",          type:"break" },
-    { time:"10:20AM – 12:20PM", subject:"Programming",             type:"prog"  },
-    { time:"12:20PM – 1:00PM",  subject:"Break / Lunch Time",      type:"break" },
-    { time:"1:00PM – 2:00PM",   subject:"Gen. Science",            type:"core"  },
-    { time:"2:00PM – 3:00PM",   subject:"Life and Career Skills",  type:"other" },
-    { time:"3:00PM – 4:00PM",   subject:"Christian Living 1",      type:"other" },
+    { time:"7:00AM – 8:30AM",   subject:"Christian Living",        type:"other", teacher:"T. Maicom" },
+    { time:"8:30AM – 10:00AM",  subject:"General Mathematics",     type:"core",  teacher:"T. Villanueva" },
+    { time:"10:00AM – 10:15AM", subject:"Health Break",            type:"break" },
+    { time:"10:15AM – 11:45AM", subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:45AM – 12:45PM", subject:"Mabisang Komunikasyon",   type:"other", teacher:"T. Antoquia" },
+    { time:"12:45PM – 2:00PM",  subject:"Lunch",                   type:"break" },
+    { time:"2:40PM – 4:00PM",   subject:"Academic Consultation",   type:"other" },
   ],
   Wednesday: [
-    { time:"7:00AM – 8:00AM",   subject:"Gen. Math",               type:"core"  },
-    { time:"8:00AM – 9:00AM",   subject:"Pag-aaral ng Kasaysayan", type:"core"  },
-    { time:"9:00AM – 10:00AM",  subject:"Effective Communication", type:"other" },
+    { time:"7:00AM – 8:00AM",   subject:"Life and Career Skills",  type:"other", teacher:"T. Manansala" },
+    { time:"9:00AM – 11:00AM",  subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:00AM – 12:00PM", subject:"Lunch",                   type:"break" },
+    { time:"12:00PM – 1:00PM",  subject:"Pag-aaral sa Kasaysayan at Lipunang Pilipino", type:"core", teacher:"T. Daynos" },
+    { time:"1:00PM – 2:00PM",   subject:"General Science",         type:"core"  },
+    { time:"2:00PM – 3:00PM",   subject:"General Mathematics",     type:"core",  teacher:"T. Villanueva" },
+    { time:"3:00PM – 4:00PM",   subject:"Christian Living",        type:"other", teacher:"T. Maicom" },
   ],
   Thursday: [
-    { time:"7:00AM – 8:00AM",   subject:"Gen. Math",               type:"core"  },
-    { time:"8:00AM – 9:00AM",   subject:"Pag-aaral ng Kasaysayan", type:"core"  },
-    { time:"9:00AM – 10:00AM",  subject:"Mabisang Komunikasyon",   type:"other" },
-    { time:"10:00AM – 10:20AM", subject:"Break / Recess",          type:"break" },
-    { time:"10:20AM – 12:20PM", subject:"Programming",             type:"prog"  },
-    { time:"12:20PM – 1:00PM",  subject:"Break / Lunch Time",      type:"break" },
-    { time:"1:00PM – 2:00PM",   subject:"Gen. Science",            type:"core"  },
-    { time:"2:00PM – 3:00PM",   subject:"Life and Career Skills",  type:"other" },
-    { time:"3:00PM – 4:00PM",   subject:"Christian Living 1",      type:"other" },
+    { time:"7:00AM – 8:30AM",   subject:"Pag-aaral sa Kasaysayan at Lipunang Pilipino", type:"core", teacher:"T. Daynos" },
+    { time:"8:30AM – 10:00AM",  subject:"Life and Career Skills",  type:"other", teacher:"T. Manansala" },
+    { time:"10:00AM – 10:15AM", subject:"Health Break",            type:"break" },
+    { time:"10:15AM – 11:45AM", subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:45AM – 12:45PM", subject:"Effective Communication", type:"other", teacher:"T. Garino" },
+    { time:"12:45PM – 2:00PM",  subject:"Lunch",                   type:"break" },
+    { time:"2:00PM – 3:30PM",   subject:"General Science",         type:"core"  },
+    { time:"3:30PM – 4:00PM",   subject:"Academic Consultation",   type:"other" },
   ],
   Friday: [
-    { time:"7:00AM – 8:00AM",   subject:"Gen. Math",               type:"core"  },
-    { time:"8:00AM – 9:00AM",   subject:"Pag-aaral ng Kasaysayan", type:"core"  },
-    { time:"9:00AM – 10:00AM",  subject:"Mabisang Komunikasyon",   type:"other" },
-    { time:"10:00AM – 10:20AM", subject:"Break / Recess",          type:"break" },
-    { time:"10:20AM – 12:20PM", subject:"Programming",             type:"prog"  },
-    { time:"12:20PM – 1:00PM",  subject:"Break / Lunch Time",      type:"break" },
-    { time:"1:00PM – 2:00PM",   subject:"Gen. Science",            type:"core"  },
-    { time:"2:00PM – 3:00PM",   subject:"Life and Career Skills",  type:"other" },
-    { time:"3:00PM – 4:00PM",   subject:"Christian Living 1",      type:"other" },
+    { time:"7:00AM – 8:30AM",   subject:"Pag-aaral sa Kasaysayan at Lipunang Pilipino", type:"core", teacher:"T. Daynos" },
+    { time:"8:30AM – 10:00AM",  subject:"Life and Career Skills",  type:"other", teacher:"T. Manansala" },
+    { time:"10:00AM – 10:15AM", subject:"Health Break",            type:"break" },
+    { time:"10:15AM – 11:45AM", subject:"Programming",             type:"prog",  teacher:"T. Garcia" },
+    { time:"11:45AM – 12:45PM", subject:"Effective Communication", type:"other", teacher:"T. Garino" },
+    { time:"12:45PM – 2:00PM",  subject:"Lunch",                   type:"break" },
+    { time:"2:00PM – 3:30PM",   subject:"General Science",         type:"core"  },
+    { time:"3:30PM – 4:00PM",   subject:"Academic Consultation",   type:"other" },
   ],
 };
 
@@ -1142,9 +1145,10 @@ function renderSchedule(day) {
   const typeLabels = { prog:'Programming', core:'Core Subject', other:'Applied Track' };
   document.getElementById('schedBody').innerHTML = scheduleData[day].map(r => {
     if (r.type === 'break') return `<tr class="break-row"><td>${r.time}</td><td colspan="2">${r.subject}</td></tr>`;
+    const teacherLine = r.teacher ? `<div class="subj-teacher">${r.teacher}</div>` : '';
     return `<tr>
       <td class="t-col">${r.time}</td>
-      <td><span class="subj-pill subj-${r.type}">${r.subject}</span></td>
+      <td><span class="subj-pill subj-${r.type}">${r.subject}</span>${teacherLine}</td>
       <td style="font-size:0.72rem;color:var(--muted)">${typeLabels[r.type]||''}</td>
     </tr>`;
   }).join('');
